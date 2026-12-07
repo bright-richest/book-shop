@@ -9,307 +9,211 @@
     <meta name="description" content="The Richest Collection book shop. Hard Truths for Soft Hearts, Become the Villain, and Letters I Never Sent by Richest — Kindle ebook $4.99 and paperback $12.99, sold through Amazon KDP." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet" />
     <style>
-      :root {
-        --paper: #f4ecdc;
-        --paper-deep: #eadfc9;
-        --ink: #211c15;
-        --ink-soft: #4c4436;
-        --ink-faint: #7a6f5c;
-        --rose: #9e3d47;
-        --rose-deep: #7e2c36;
-        --gold: #a3823f;
-        --line: #d8cbae;
-        --card: #faf5ea;
-        --night: #0d0d10;
-        --bone: #ece5d3;
-        --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-        --body: "EB Garamond", Georgia, "Times New Roman", serif;
+      :root{
+        --bg:#E9E9E9;
+        --bg-soft:#EFEFEF;
+        --surface:#FFFFFF;
+        --surface-2:#F4F4F4;
+        --ink:#111214;
+        --ink-2:#3A3D42;
+        --muted:#6E7278;
+        --faint:#9AA0A6;
+        --line:#DEDEDE;
+        --black:#111214;
+        --mint:#BFEAD9;
+        --mint-strong:#7ED3B2;
+        --mint-text:#0B5D4A;
+        --radius:28px;
+        --radius-sm:20px;
+        --shadow:0 10px 30px rgba(17,18,20,.06), 0 2px 8px rgba(17,18,20,.04);
+        --shadow-lg:0 24px 60px rgba(17,18,20,.12);
+        --sans:"DM Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #16130e;
-          --paper-deep: #1e1a13;
-          --ink: #ece3d0;
-          --ink-soft: #c9bda2;
-          --ink-faint: #9a8d74;
-          --rose: #d98a92;
-          --rose-deep: #e2a3ab;
-          --gold: #c9a55c;
-          --line: #3a3325;
-          --card: #1e1a13;
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#121315;
+          --bg-soft:#17181A;
+          --surface:#1E1F22;
+          --surface-2:#26272B;
+          --ink:#F2F2F0;
+          --ink-2:#D6D8DB;
+          --muted:#A6ABB3;
+          --faint:#7D838C;
+          --line:#2E2F33;
+          --black:#F2F2F0;
+          --mint:#1E3D34;
+          --mint-strong:#7ED3B2;
+          --mint-text:#A7E8D0;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+          --shadow-lg:0 24px 60px rgba(0,0,0,.5);
         }
       }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--body);
-        font-size: 1.125rem;
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-      }
-      body.locked { overflow: hidden; }
-      img { max-width: 100%; display: block; }
-      a { color: inherit; }
-      button { min-height: 2.75rem; }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+      body.locked{overflow:hidden}
+      img{max-width:100%;display:block}
+      a{color:inherit}
+      button{min-height:44px;font-family:var(--sans)}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+      .micro{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0}
+      .micro--mint{color:var(--mint-text)}
 
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+      /* Top bar — small wordmark top-left like the pin */
+      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent}
+      .topbar-in{max-width:1180px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+      .brand{text-decoration:none;line-height:1}
+      .brand strong{display:block;font-size:15px;letter-spacing:.28em;font-weight:800}
+      .brand span{display:block;margin-top:5px;font-size:10px;letter-spacing:.22em;font-weight:600;color:var(--muted);text-transform:uppercase}
+      .topbar nav{display:flex;gap:8px;align-items:center}
+      .topbar nav a{text-decoration:none;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+      .topbar nav a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      @media (prefers-color-scheme: dark){ .topbar nav a:first-child{color:#111214} }
 
-      /* ---------- Shop bar ---------- */
-      .shopbar {
-        position: sticky; top: 0; z-index: 40;
-        background: var(--paper);
-        border-bottom: 1px solid var(--line);
-      }
-      .shopbar-in {
-        max-width: 1120px; margin: 0 auto; padding: 0.55rem 1.25rem;
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      }
-      .shopbar .brand {
-        font-family: var(--serif); font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
-        font-size: 0.78rem; color: var(--ink); text-decoration: none; padding: 0.5rem 0;
-      }
-      .shopbar nav { display: flex; align-items: center; gap: 0.4rem; }
-      .shopbar nav a {
-        font-family: var(--serif); font-weight: 600; font-size: 1rem; letter-spacing: 0.05em;
-        text-decoration: none; padding: 0.55rem 0.8rem; min-height: 2.75rem; display: inline-flex; align-items: center;
-      }
-      .shopbar nav a:hover { color: var(--rose-deep); }
+      /* Hero — spacious, calm */
+      .hero{padding:56px 0 8px}
+      .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end}
+      .hero h1{font-size:clamp(40px,6vw,64px);line-height:.98;letter-spacing:-.03em;font-weight:800;margin:14px 0 16px;max-width:11ch}
+      .hero h1 em{font-style:normal;background:var(--mint);padding:0 .18em;border-radius:999px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+      .hero .lede{color:var(--muted);font-size:17px;line-height:1.65;max-width:52ch;margin:0}
+      .hero .lede strong{color:var(--ink)}
+      .hero-side{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+      .hero-side .row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+      .hero-side .row:first-of-type{border-top:none;padding-top:4px}
+      .hero-side .big{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1}
+      .hero-side .small{font-size:13px;color:var(--muted);text-align:right}
+      .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease;white-space:nowrap}
+      .btn:active{transform:scale(.98)}
+      .btn-black{background:var(--black);color:var(--bg)}
+      @media (prefers-color-scheme: dark){ .btn-black{color:#111214} }
+      .btn-white{background:var(--surface);color:var(--ink);border-color:var(--line)}
+      .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+      .hero-note{margin-top:16px;font-size:13px;color:var(--muted)}
 
-      /* ---------- Hero ---------- */
-      .hero {
-        text-align: center;
-        padding: 3.6rem 1.25rem 2.4rem;
-        background:
-          radial-gradient(ellipse 60% 45% at 50% 0%, var(--paper-deep), transparent 70%),
-          var(--paper);
-      }
-      .collection-mark {
-        font-family: var(--serif);
-        letter-spacing: 0.42em;
-        text-transform: uppercase;
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--ink-soft);
-        margin: 0 0 1.4rem;
-        text-indent: 0.42em;
-      }
-      .hero h1 {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-size: clamp(2.4rem, 6.5vw, 4rem);
-        line-height: 1.08;
-        margin: 0 auto 1rem;
-        max-width: 18ch;
-      }
-      .hero h1 em { font-style: italic; color: var(--rose-deep); }
-      .hero .lede {
-        max-width: 54ch;
-        margin: 0 auto 1.8rem;
-        color: var(--ink-soft);
-        font-size: 1.18rem;
-      }
-      .hero-cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center;
-        min-height: 3rem; padding: 0.7rem 1.8rem;
-        font-family: var(--serif); font-size: 1.08rem; font-weight: 600; letter-spacing: 0.06em;
-        text-decoration: none; border-radius: 2px; cursor: pointer;
-        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-      }
-      .btn-solid { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
-      .btn-solid:hover { background: var(--rose-deep); border-color: var(--rose-deep); color: #fff; }
-      .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink-faint); }
-      .btn-ghost:hover { border-color: var(--ink); }
-      .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
-      .btn[aria-disabled="true"]:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-      .hero-note { margin-top: 1.2rem; font-size: 0.98rem; color: var(--ink-faint); font-style: italic; }
+      /* Sections */
+      section{padding:56px 0}
+      .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+      .section-head h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;line-height:1;font-weight:800;margin:8px 0 0}
+      .section-head p{color:var(--muted);max-width:46ch;margin:0;font-size:15px;line-height:1.6}
 
-      /* ---------- Sections ---------- */
-      section { padding: 3.6rem 0; }
-      .section-head { text-align: center; margin-bottom: 2.4rem; }
-      .section-head h2 {
-        font-family: var(--serif); font-weight: 500;
-        font-size: clamp(2rem, 5vw, 2.9rem); margin: 0 0 0.5rem; line-height: 1.15;
+      /* Product grid — staggered row, middle raised */
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+      @media (min-width:901px){
+        .grid .product:nth-child(2){transform:translateY(-26px)}
       }
-      .section-head p { color: var(--ink-soft); max-width: 56ch; margin: 0 auto; }
+      .product{background:var(--surface);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+      .product.dark{background:#111214;color:#F4F4F2;border:1px solid #222}
+      @media (prefers-color-scheme: dark){ .product.dark{background:#0B0C0D} }
+      .product .cover{cursor:pointer;border-radius:20px;overflow:hidden;background:var(--surface-2)}
+      .product .cover img{width:100%;aspect-ratio:3/4.1;object-fit:cover}
+      .product .body{padding:18px 6px 6px;display:flex;flex-direction:column;flex:1}
+      .symbol-line{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 8px}
+      .product.dark .symbol-line{color:#9AA0A6}
+      .product h3{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
+      .product .subtitle{color:var(--muted);font-size:14px;margin:0 0 10px;line-height:1.5}
+      .product.dark .subtitle{color:#B9BDC2}
+      .product .desc{color:var(--ink-2);font-size:14.5px;line-height:1.6;margin:0 0 12px}
+      .product.dark .desc{color:#C9CCD0}
+      .product .meta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--faint);margin:0 0 18px}
+      .buy-block{margin-top:auto}
+      .format-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+      .format-toggle{display:flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:4px;margin-bottom:16px}
+      .product.dark .format-toggle{background:#232428}
+      .format-toggle button{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 8px;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted);min-height:44px}
+      .product.dark .format-toggle button{color:#A6ABB3}
+      .format-toggle button[aria-pressed="true"]{background:var(--mint);color:#111214;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+      .product.dark .format-toggle button[aria-pressed="true"]{background:var(--mint-strong);color:#111214}
+      .price-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+      .price{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+      .price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+      .kdp-status{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--mint-text);background:var(--mint);padding:6px 10px;border-radius:999px;text-align:center;line-height:1.3}
+      .product.dark .kdp-status{background:#1E3D34;color:#A7E8D0}
+      .buy-row{display:flex;gap:8px}
+      .buy-row .buy-btn{flex:1.2}
+      .buy-btn{background:var(--black);color:var(--bg);border-radius:999px}
+      @media (prefers-color-scheme: dark){ .buy-btn{color:#111214} }
+      .product.dark .buy-btn{background:#fff;color:#111214}
+      .details-btn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;flex:.8}
+      .product.dark .details-btn{color:#fff;border-color:#333}
 
-      /* ---------- Product grid ---------- */
-      .grid {
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; align-items: stretch;
-      }
-      .product {
-        background: var(--card); border: 1px solid var(--line); border-radius: 6px;
-        padding: 1.4rem 1.3rem 1.5rem; display: flex; flex-direction: column;
-      }
-      .product.dark { background: var(--night); color: var(--bone); border-color: #2a2a31; }
-      .product .cover { margin-bottom: 1.1rem; cursor: pointer; }
-      .product .cover img {
-        width: 100%; border-radius: 3px;
-        box-shadow: 0 14px 28px rgba(33, 28, 21, 0.28), 0 3px 8px rgba(33, 28, 21, 0.18);
-      }
-      .product.dark .cover img { box-shadow: 0 14px 30px rgba(0,0,0,0.6), 0 0 0 1px #2a2a31; }
-      .product .symbol-line {
-        font-family: var(--serif); letter-spacing: 0.3em; text-transform: uppercase;
-        font-size: 0.7rem; font-weight: 600; color: var(--rose); margin: 0 0 0.5rem;
-      }
-      .product.dark .symbol-line { color: #c4555e; }
-      .product h3 {
-        font-family: var(--serif); font-weight: 500; font-size: 1.65rem; line-height: 1.15; margin: 0 0 0.25rem;
-      }
-      .product .subtitle { font-style: italic; color: var(--ink-soft); font-size: 1rem; margin: 0 0 0.7rem; }
-      .product.dark .subtitle { color: #b9b2a2; }
-      .product .desc { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; margin: 0 0 0.9rem; }
-      .product.dark .desc { color: #b9b2a2; }
-      .product .meta { font-size: 0.92rem; color: var(--ink-faint); margin: 0 0 1rem; }
-      .product.dark .meta { color: #8d8676; }
-      .product .buy { margin-top: auto; }
+      /* How it works */
+      .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .steps li{background:var(--surface);border-radius:var(--radius-sm);padding:24px;box-shadow:var(--shadow)}
+      .steps .n{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;display:block;margin-bottom:14px}
+      .steps .n span{color:var(--mint-strong)}
+      .steps h3{font-size:17px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+      .steps p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0}
 
-      .format-toggle { display: flex; border: 1px solid var(--ink-faint); border-radius: 3px; overflow: hidden; margin-bottom: 0.9rem; }
-      .product.dark .format-toggle, .detail-panel .format-toggle { border-color: var(--ink-faint); }
-      .product.dark .format-toggle { border-color: #4a4a52; }
-      .format-toggle button {
-        flex: 1; background: transparent; color: var(--ink-soft); border: none; cursor: pointer;
-        font-family: var(--serif); font-weight: 600; font-size: 0.98rem; padding: 0.55rem 0.3rem; min-height: 2.75rem;
-      }
-      .product.dark .format-toggle button { color: #b9b2a2; }
-      .format-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-      .product.dark .format-toggle button[aria-pressed="true"] { background: var(--bone); color: var(--night); }
+      /* Quote */
+      .quote-card{background:var(--surface);border-radius:var(--radius);padding:clamp(28px,5vw,48px);box-shadow:var(--shadow);text-align:center}
+      .quote-card blockquote{margin:0 auto;max-width:52ch;font-size:clamp(22px,3.4vw,30px);line-height:1.35;font-weight:700;letter-spacing:-.02em}
+      .quote-card .from{margin-top:16px}
+      .tiktok-link{display:inline-flex;margin-top:20px;background:var(--surface-2);border:1px solid var(--line);padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;min-height:44px;align-items:center}
 
-      .price-line { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
-      .price { font-family: var(--serif); font-weight: 600; font-size: 1.8rem; line-height: 1; }
-      .kdp-status {
-        font-family: var(--serif); font-size: 0.82rem; font-weight: 600;
-        letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-deep);
-      }
-      .product.dark .kdp-status { color: #d98a92; }
+      /* About */
+      .about{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+      .about-card{background:var(--surface);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+      .about-card h2{font-size:30px;letter-spacing:-.02em;line-height:1.05;margin:8px 0 14px;font-weight:800}
+      .about-card p{color:var(--muted);line-height:1.7;margin:0 0 12px;font-size:15.5px}
+      .about-card p strong,.about-card em{color:var(--ink)}
+      .facts{list-style:none;margin:0;padding:6px 0 0}
+      .facts li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+      .facts li:first-child{border-top:none}
+      .facts .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);padding-top:3px}
+      .facts .v{font-weight:800;text-align:right;font-size:15px}
 
-      .buy-row { display: flex; gap: 0.6rem; }
-      .buy-row .buy-btn { flex: 1; }
-      .details-btn {
-        background: transparent; color: var(--ink); border: 1px solid var(--ink-faint);
-      }
-      .details-btn:hover { border-color: var(--ink); }
-      .product.dark .details-btn { color: var(--bone); border-color: #4a4a52; }
-      .product.dark .details-btn:hover { border-color: var(--bone); }
-      .product.dark .btn-solid { background: var(--bone); color: var(--night); border-color: var(--bone); }
-      .product.dark .btn-solid:hover { background: #8e2f38; border-color: #8e2f38; color: #fff; }
-      .product.dark .btn-solid[aria-disabled="true"]:hover { background: var(--bone); border-color: var(--bone); color: var(--night); }
+      footer{padding:28px 0 36px}
+      .footer-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;border-top:1px solid var(--line);padding-top:20px}
+      footer p{margin:4px 0;color:var(--muted);font-size:13px}
+      footer a{color:var(--ink);font-weight:700;text-decoration:none}
+      .tiny-caption{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--faint);text-align:right}
 
-      /* ---------- How buying works ---------- */
-      .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
-      .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem 1.4rem; }
-      .steps .n {
-        font-family: var(--serif); font-size: 2rem; font-weight: 500; color: var(--rose-deep);
-        display: block; line-height: 1; margin-bottom: 0.6rem;
-      }
-      .steps h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; margin: 0 0 0.4rem; }
-      .steps p { color: var(--ink-soft); margin: 0; font-size: 1rem; }
+      /* Detail dialog */
+      .overlay{position:fixed;inset:0;background:rgba(17,18,20,.45);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50}
+      .overlay.open{opacity:1;pointer-events:auto}
+      .detail-panel{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+      .detail-panel.open{display:flex}
+      .detail-card{background:var(--surface);color:var(--ink);border-radius:28px;width:min(920px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;box-shadow:var(--shadow-lg);padding:clamp(20px,4vw,32px);position:relative}
+      .detail-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:20px;cursor:pointer;color:var(--ink);line-height:1;z-index:2}
+      .detail-grid{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+      .detail-grid .cover{border-radius:20px;overflow:hidden;background:var(--surface-2)}
+      .detail-grid .cover img{width:100%}
+      .detail-card h2{font-size:clamp(26px,4vw,36px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:8px 0 6px;padding-right:36px}
+      .detail-card .subtitle{color:var(--muted);margin:0 0 12px;font-size:15px}
+      .detail-card .desc{color:var(--ink-2);line-height:1.7;margin:0 0 16px}
+      .detail-card blockquote{margin:0 0 18px;background:var(--bg-soft);border-radius:16px;padding:16px 18px;font-weight:700;line-height:1.5;font-size:16px}
+      .detail-card .inside{list-style:none;margin:0 0 20px;padding:0}
+      .detail-card .inside li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+      .detail-card .inside li:first-child{border-top:none}
+      .detail-card .inside .k{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding-top:2px}
+      .detail-card .inside .v{font-weight:700;text-align:right}
+      .detail-card .format-toggle{max-width:420px}
+      .detail-card .buy-btn{min-width:180px}
 
-      /* ---------- Quote strip ---------- */
-      .quote-strip { background: var(--paper-deep); text-align: center; }
-      .quote-strip blockquote {
-        margin: 0 auto; max-width: 44ch;
-        font-family: var(--serif); font-style: italic;
-        font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.35; font-weight: 500;
+      @media (max-width:900px){
+        .grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+        .steps{grid-template-columns:1fr}
+        .hero-grid{grid-template-columns:1fr}
+        .about{grid-template-columns:1fr}
       }
-      .quote-strip p { margin: 1.2rem 0 0; color: var(--ink-faint); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8rem; font-family: var(--serif); font-weight: 600; }
-      .quote-strip .tiktok-link { display: inline-block; margin-top: 1.6rem; padding: 0.6rem 0.4rem; font-size: 1.05rem; color: var(--rose-deep); }
-
-      /* ---------- About ---------- */
-      .about { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-      .about h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 4.5vw, 2.6rem); margin: 0 0 1rem; line-height: 1.15; }
-      .about p { color: var(--ink-soft); margin: 0 0 1rem; }
-      .facts { list-style: none; margin: 0; padding: 0; }
-      .facts li { padding: 0.85rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; }
-      .facts li:first-child { border-top: none; padding-top: 0.2rem; }
-      .facts .k { color: var(--ink-faint); font-size: 0.98rem; }
-      .facts .v { font-family: var(--serif); font-weight: 600; text-align: right; }
-
-      footer {
-        border-top: 1px solid var(--line); padding: 2.6rem 1.25rem 3rem; text-align: center;
+      @media (max-width:760px){
+        .hero{padding-top:36px}
+        section{padding:40px 0}
+        .detail-grid{grid-template-columns:1fr;gap:20px}
+        .detail-grid .cover{max-width:240px;margin:0 auto;width:100%}
+        .topbar nav a.hide-sm{display:none}
+        .section-head{flex-direction:column;align-items:flex-start}
       }
-      footer .collection-mark { margin-bottom: 0.8rem; }
-      footer p { color: var(--ink-faint); font-size: 0.98rem; margin: 0.3rem 0; }
-      footer a { color: var(--rose-deep); padding: 0.4rem 0.2rem; display: inline-block; }
-
-      /* ---------- Product detail dialog ---------- */
-      .overlay {
-        position: fixed; inset: 0; background: rgba(20, 16, 10, 0.55);
-        opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 50;
-      }
-      .overlay.open { opacity: 1; pointer-events: auto; }
-      .detail-panel {
-        position: fixed; inset: 0; z-index: 60; display: none;
-        align-items: center; justify-content: center; padding: 1rem;
-      }
-      .detail-panel.open { display: flex; }
-      .detail-card {
-        background: var(--paper); color: var(--ink); border-radius: 6px;
-        width: min(880px, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto;
-        box-shadow: 0 30px 60px rgba(33, 28, 21, 0.4);
-        padding: clamp(1.4rem, 4vw, 2.6rem); position: relative;
-      }
-      .detail-close {
-        position: absolute; top: 0.9rem; right: 0.9rem;
-        background: transparent; border: 1px solid var(--ink-faint); border-radius: 2px;
-        width: 2.75rem; height: 2.75rem; font-size: 1.3rem; cursor: pointer; color: var(--ink); line-height: 1;
-      }
-      .detail-grid { display: grid; grid-template-columns: 280px 1fr; gap: 2.4rem; align-items: start; }
-      .detail-grid .cover img {
-        width: 100%; border-radius: 3px;
-        box-shadow: 0 20px 38px rgba(33, 28, 21, 0.3), 0 4px 10px rgba(33, 28, 21, 0.18);
-      }
-      .detail-card .symbol-line {
-        font-family: var(--serif); letter-spacing: 0.3em; text-transform: uppercase;
-        font-size: 0.72rem; font-weight: 600; color: var(--rose); margin: 0 0 0.6rem;
-      }
-      .detail-card h2 {
-        font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 4.5vw, 2.6rem);
-        line-height: 1.12; margin: 0 0 0.3rem; padding-right: 2.4rem;
-      }
-      .detail-card .subtitle { font-style: italic; color: var(--ink-soft); font-size: 1.12rem; margin: 0 0 1rem; }
-      .detail-card .desc { color: var(--ink-soft); margin: 0 0 1.1rem; }
-      .detail-card blockquote {
-        margin: 0 0 1.2rem; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 2px solid var(--rose);
-        font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.45;
-      }
-      .detail-card .inside { margin: 0 0 1.3rem; padding: 0; list-style: none; }
-      .detail-card .inside li { padding: 0.45rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; font-size: 0.99rem; }
-      .detail-card .inside li:first-child { border-top: none; }
-      .detail-card .inside .k { color: var(--ink-faint); }
-      .detail-card .inside .v { font-family: var(--serif); font-weight: 600; text-align: right; }
-      .detail-card .format-toggle { max-width: 420px; }
-      .detail-card .buy-btn { min-width: 180px; }
-
-      @media (max-width: 900px) {
-        .grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
-        .product .cover { max-width: 230px; margin-left: auto; margin-right: auto; width: 100%; }
-      }
-      @media (max-width: 760px) {
-        .hero { padding-top: 2.8rem; }
-        .steps { grid-template-columns: 1fr; }
-        .about { grid-template-columns: 1fr; gap: 2rem; }
-        section { padding: 2.8rem 0; }
-        .detail-grid { grid-template-columns: 1fr; gap: 1.6rem; }
-        .detail-grid .cover { max-width: 220px; margin: 0 auto; width: 100%; }
-        .shopbar nav a.hide-sm { display: none; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .overlay { transition: none; }
-        html { scroll-behavior: auto; }
-      }
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .overlay{transition:none} .btn{transition:none} }
     </style>
   </head>
   <body>
-    <!-- Shop bar -->
-    <div class="shopbar">
-      <div class="shopbar-in">
-        <a class="brand" href="#top">The Richest Collection</a>
+    <div class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="#top"><strong>RICHEST</strong><span>The Richest Collection</span></a>
         <nav>
           <a href="#shop">Shop</a>
           <a class="hide-sm" href="#how">How to buy</a>
@@ -318,107 +222,109 @@
       </div>
     </div>
 
-    <!-- Hero -->
     <header class="hero" id="top">
-      <p class="collection-mark">The Richest Collection · Book Shop</p>
-      <h1>Books for the ones who <em>feel everything</em></h1>
-      <p class="lede">The book shop of <strong>Richest</strong> — stories, letters and poems about loving too much, learning to say no, and everything you never got to say out loud. Choose a book, choose Kindle or paperback, and buy it on Amazon.</p>
-      <div class="hero-cta">
-        <a class="btn btn-solid" href="#shop">Shop the books</a>
-        <a class="btn btn-ghost" href="#how">How buying works</a>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="micro">The Richest Collection — Book Shop</p>
+            <h1>Books for the ones who <em>feel everything</em></h1>
+            <p class="lede">The book shop of <strong>Richest</strong> — stories, letters and poems about loving too much, learning to say no, and everything you never got to say out loud. Choose a book, choose Kindle or paperback, and buy it on Amazon.</p>
+            <div class="hero-cta">
+              <a class="btn btn-black" href="#shop">Shop the books</a>
+              <a class="btn btn-white" href="#how">How buying works</a>
+            </div>
+            <p class="hero-note">Sold and delivered by Amazon KDP</p>
+          </div>
+          <div class="hero-side" aria-label="Prices">
+            <p class="micro" style="margin-bottom:6px">Pricing</p>
+            <div class="row"><span class="big">$4.99</span><span class="small">Kindle ebook<br>Instant delivery</span></div>
+            <div class="row"><span class="big">$12.99</span><span class="small">Paperback 6×9<br>Printed by Amazon</span></div>
+            <div class="row"><span class="big">60</span><span class="small">Pages in<br>every book</span></div>
+          </div>
+        </div>
       </div>
-      <p class="hero-note">Kindle ebook $4.99 · Paperback $12.99 · Sold and delivered by Amazon KDP</p>
     </header>
 
     <main>
-      <!-- Shop -->
-      <section id="shop" class="wrap" style="padding-top: 1.5rem;">
-        <div class="section-head">
-          <h2>Shop</h2>
-          <p>Three books, one voice. Each stands on its own — together they tell the whole story: the love, the lesson, and the goodbye. Tap a cover for the full details.</p>
-        </div>
-
-        <div class="grid" id="productGrid"><!-- products rendered by script --></div>
-      </section>
-
-      <!-- How buying works -->
-      <section id="how" class="wrap" style="padding-top: 0;">
-        <div class="section-head">
-          <h2>How buying works</h2>
-          <p>All sales run through Amazon KDP — payment, delivery and returns are handled by Amazon.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <span class="n">1</span>
-            <h3>Pick your format</h3>
-            <p>Every book comes as a Kindle ebook for $4.99 or a 6×9 paperback for $12.99. Switch formats right on the product.</p>
-          </li>
-          <li>
-            <span class="n">2</span>
-            <h3>Tap Buy</h3>
-            <p>The Buy button takes you straight to that book's page on Amazon, in the format you chose.</p>
-          </li>
-          <li>
-            <span class="n">3</span>
-            <h3>Amazon delivers</h3>
-            <p>Check out on Amazon as usual. Kindle editions land on your device in minutes; paperbacks are printed and shipped by Amazon.</p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Quote strip -->
-      <section class="quote-strip">
+      <section id="shop" style="padding-top:36px">
         <div class="wrap">
-          <blockquote>“I was the only honest person at my own table. It is the loneliest I have ever been — and I was surrounded.”</blockquote>
-          <p>From Letters I Never Sent</p>
-          <a class="tiktok-link" href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">Read a new line every day — @b.right__ on TikTok</a>
+          <div class="section-head">
+            <div><p class="micro">Shop — 03 Titles</p><h2>Shop</h2></div>
+            <p>Three books, one voice. Each stands on its own — together they tell the whole story: the love, the lesson, and the goodbye. Tap a cover for the full details.</p>
+          </div>
+          <div class="grid" id="productGrid"></div>
         </div>
       </section>
 
-      <!-- About -->
-      <section class="wrap" id="about">
+      <section id="how" style="padding-top:8px">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="micro">Checkout</p><h2>How buying works</h2></div>
+            <p>All sales run through Amazon KDP — payment, delivery and returns are handled by Amazon.</p>
+          </div>
+          <ol class="steps">
+            <li><span class="n">01<span>.</span></span><h3>Pick your format</h3><p>Every book comes as a Kindle ebook for $4.99 or a 6×9 paperback for $12.99. Switch formats right on the product.</p></li>
+            <li><span class="n">02<span>.</span></span><h3>Tap Buy</h3><p>The Buy button takes you straight to that book's page on Amazon, in the format you chose.</p></li>
+            <li><span class="n">03<span>.</span></span><h3>Amazon delivers</h3><p>Check out on Amazon as usual. Kindle editions land on your device in minutes; paperbacks are printed and shipped by Amazon.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section style="padding-top:8px">
+        <div class="wrap">
+          <div class="quote-card">
+            <p class="micro" style="margin-bottom:16px">From the book</p>
+            <blockquote>“I was the only honest person at my own table. It is the loneliest I have ever been — and I was surrounded.”</blockquote>
+            <p class="micro from">From Letters I Never Sent</p>
+            <a class="tiktok-link" href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">Read a new line every day — @b.right__ on TikTok</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="about" style="padding-top:8px">
         <div class="about">
-          <div>
+          <div class="about-card">
+            <p class="micro">About</p>
             <h2>About the author</h2>
             <p>Richest writes quotes and stories on TikTok, where one line — <em>“I saw love in your eyes, until I realised it was the reflection of mine”</em> — was saved and shared by tens of thousands of people who recognised themselves in it.</p>
             <p>The books are where those lines live in full. No names, no cities — just the parts of love and loss that everybody feels and nobody says. If a line here has ever found you at the wrong hour of the night, these pages were written for you.</p>
-            <p><a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener" style="color: var(--rose-deep); padding: 0.4rem 0; display: inline-block;">Follow @b.right__ on TikTok</a></p>
+            <p style="margin-top:16px"><a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener" style="font-weight:700">Follow @b.right__ on TikTok →</a></p>
           </div>
-          <ul class="facts">
-            <li><span class="k">Author</span><span class="v">Richest</span></li>
-            <li><span class="k">Collection</span><span class="v">The Richest Collection</span></li>
-            <li><span class="k">Books</span><span class="v">3 titles</span></li>
-            <li><span class="k">Each book</span><span class="v">60 pages</span></li>
-            <li><span class="k">Kindle ebook</span><span class="v">$4.99</span></li>
-            <li><span class="k">Paperback</span><span class="v">$12.99</span></li>
-            <li><span class="k">Sold by</span><span class="v">Amazon KDP</span></li>
-          </ul>
+          <div class="about-card">
+            <p class="micro">Details</p>
+            <ul class="facts">
+              <li><span class="k">Author</span><span class="v">Richest</span></li>
+              <li><span class="k">Collection</span><span class="v">The Richest Collection</span></li>
+              <li><span class="k">Books</span><span class="v">3 titles</span></li>
+              <li><span class="k">Each book</span><span class="v">60 pages</span></li>
+              <li><span class="k">Kindle ebook</span><span class="v">$4.99</span></li>
+              <li><span class="k">Paperback</span><span class="v">$12.99</span></li>
+              <li><span class="k">Sold by</span><span class="v">Amazon KDP</span></li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <p class="collection-mark">The Richest Collection</p>
-      <p>Hard Truths for Soft Hearts · Become the Villain · Letters I Never Sent</p>
-      <p>© 2026 Richest. All rights reserved.</p>
-      <p><a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__ on TikTok</a></p>
+      <div class="wrap">
+        <div class="footer-in">
+          <div>
+            <p style="color:var(--ink);font-weight:800;letter-spacing:.18em;font-size:12px">RICHEST — THE RICHEST COLLECTION</p>
+            <p>Hard Truths for Soft Hearts · Become the Villain · Letters I Never Sent</p>
+            <p>© 2026 Richest. All rights reserved. &nbsp; <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__ on TikTok</a></p>
+          </div>
+          <p class="tiny-caption">Books by Richest<br>Kindle $4.99 — Paperback $12.99</p>
+        </div>
+      </div>
     </footer>
 
-    <!-- Product detail dialog -->
     <div class="overlay" id="overlay"></div>
     <div class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
-      <div class="detail-card" id="detailCard"><!-- detail rendered by script --></div>
+      <div class="detail-card" id="detailCard"></div>
     </div>
 
     <script>
-      /* =====================================================================
-         AMAZON LINKS — the one place to switch the shop fully live.
-         When a book's KDP listing is published, paste its Amazon product
-         URL below (separately for the Kindle and paperback editions).
-         While a slot is empty (''), that product shows
-         "Publishing on Amazon KDP" and its Buy button stays inactive.
-         No Amazon URLs or ASINs are filled in yet — none are confirmed.
-         ===================================================================== */
       var AMAZON_LINKS = {
         'hard-truths':      { kindle: '', paperback: '' },
         'become-the-villain': { kindle: '', paperback: '' },
@@ -501,32 +407,30 @@
         var slot = AMAZON_LINKS[p.id];
         return slot && slot[fmt] ? slot[fmt] : '';
       }
-
-      /* Buy control: a live link when the Amazon URL is set,
-         an inactive button plus the KDP status while it is not. */
       function buyHtml(p, fmt, extraClass) {
         var url = amazonUrl(p, fmt);
         if (url) {
-          return '<a class="btn btn-solid buy-btn ' + (extraClass || '') + '" href="' + url + '" target="_blank" rel="noopener">Buy</a>';
+          return '<a class="btn buy-btn ' + (extraClass || '') + '" href="' + url + '" target="_blank" rel="noopener">Buy</a>';
         }
-        return '<span class="btn btn-solid buy-btn ' + (extraClass || '') + '" role="button" aria-disabled="true" title="Publishing on Amazon KDP">Buy</span>' +
-               '<span class="kdp-status">Publishing on Amazon KDP</span>';
+        return '<span class="btn buy-btn ' + (extraClass || '') + '" role="button" aria-disabled="true" title="Publishing on Amazon KDP">Buy</span>';
+      }
+      function statusHtml(p, fmt){
+        return amazonUrl(p, fmt) ? '' : '<div style="margin-top:10px"><span class="kdp-status">Publishing on Amazon KDP</span></div>';
       }
       function formatToggleHtml(p, fmt, groupLabel) {
         return '<div class="format-toggle" role="group" aria-label="' + groupLabel + '">' +
-          '<button type="button" data-fmt="kindle" aria-pressed="' + (fmt === 'kindle') + '">Kindle · ' + money(p.prices.kindle) + '</button>' +
-          '<button type="button" data-fmt="paperback" aria-pressed="' + (fmt === 'paperback') + '">Paperback · ' + money(p.prices.paperback) + '</button>' +
+          '<button type="button" data-fmt="kindle" aria-pressed="' + (fmt === 'kindle') + '">Kindle</button>' +
+          '<button type="button" data-fmt="paperback" aria-pressed="' + (fmt === 'paperback') + '">Paperback</button>' +
         '</div>';
       }
 
-      /* ---------- Product cards ---------- */
       var cardFormats = {};
       PRODUCTS.forEach(function (p) { cardFormats[p.id] = 'kindle'; });
 
       function renderProducts() {
         var grid = byId('productGrid');
         grid.innerHTML = '';
-        PRODUCTS.forEach(function (p) {
+        PRODUCTS.forEach(function (p, idx) {
           var fmt = cardFormats[p.id];
           var card = document.createElement('article');
           card.className = 'product' + (p.dark ? ' dark' : '');
@@ -534,17 +438,21 @@
             '<div class="cover" data-details="1" role="button" tabindex="0" aria-label="View details for ' + p.title + '">' +
               '<img src="' + p.img + '" alt="' + p.alt.replace(/"/g, '&quot;') + '" loading="lazy" />' +
             '</div>' +
-            '<p class="symbol-line">' + p.symbol + '</p>' +
-            '<h3>' + p.title + '</h3>' +
-            '<p class="subtitle">' + p.subtitle + '</p>' +
-            '<p class="desc">' + p.short + '</p>' +
-            '<p class="meta">' + p.meta + '</p>' +
-            '<div class="buy">' +
-              formatToggleHtml(p, fmt, 'Format for ' + p.title) +
-              '<div class="price-line"><span class="price">' + money(p.prices[fmt]) + '</span></div>' +
-              '<div class="buy-row">' +
-                buyHtml(p, fmt) +
-                '<button type="button" class="btn details-btn" data-details="1">Details</button>' +
+            '<div class="body">' +
+              '<p class="symbol-line">0' + (idx+1) + ' — ' + p.symbol + '</p>' +
+              '<h3>' + p.title + '</h3>' +
+              '<p class="subtitle">' + p.subtitle + '</p>' +
+              '<p class="desc">' + p.short + '</p>' +
+              '<p class="meta">' + p.meta + '</p>' +
+              '<div class="buy-block">' +
+                '<div class="format-label"><span class="micro">Format</span><span class="micro">' + (fmt==='kindle'?'Kindle':'Paperback') + '</span></div>' +
+                formatToggleHtml(p, fmt, 'Format for ' + p.title) +
+                '<div class="price-row"><div><p class="micro" style="margin-bottom:4px">Price</p><span class="price">' + money(p.prices[fmt]) + '</span></div></div>' +
+                '<div class="buy-row">' +
+                  buyHtml(p, fmt) +
+                  '<button type="button" class="btn details-btn" data-details="1">Details</button>' +
+                '</div>' +
+                statusHtml(p, fmt) +
               '</div>' +
             '</div>';
 
@@ -564,7 +472,6 @@
         });
       }
 
-      /* ---------- Product detail view ---------- */
       var detailFmt = 'kindle';
       var detailId = null;
       var panel = byId('detailPanel'), overlay = byId('overlay'), lastFocus = null;
@@ -581,15 +488,17 @@
           '<div class="detail-grid">' +
             '<div class="cover"><img src="' + p.img + '" alt="' + p.alt.replace(/"/g, '&quot;') + '" /></div>' +
             '<div>' +
-              '<p class="symbol-line">' + p.symbol + '</p>' +
+              '<p class="micro">' + p.symbol + '</p>' +
               '<h2 id="detailTitle">' + p.title + '</h2>' +
               '<p class="subtitle">' + p.subtitle + '</p>' +
               '<p class="desc">' + p.desc + '</p>' +
               '<blockquote>' + p.quote + '</blockquote>' +
               '<ul class="inside">' + insideHtml + '</ul>' +
+              '<p class="micro" style="margin-bottom:8px">Format</p>' +
               formatToggleHtml(p, fmt, 'Format for ' + p.title) +
-              '<div class="price-line"><span class="price">' + money(p.prices[fmt]) + '</span></div>' +
+              '<div class="price-row"><div><p class="micro" style="margin-bottom:4px">Price</p><span class="price">' + money(p.prices[fmt]) + '</span></div></div>' +
               '<div class="buy-row">' + buyHtml(p, fmt) + '</div>' +
+              statusHtml(p, fmt) +
             '</div>' +
           '</div>';
         byId('detailCard').querySelectorAll('[data-fmt]').forEach(function (b) {
