@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>The Richest Collection — Book Shop</title>
-    <meta name="description" content="Books by Richest: Hard Truths for Soft Hearts, Become the Villain, Letters I Never Sent, Read It Twice, and The Glow Up. Kindle $4.99, paperback $12.99." />
+    <meta name="description" content="Books by Richest: Hard Truths for Soft Hearts, Become the Villain, Letters I Never Sent, Read It Twice, and The Glow Up. Ebook $4.99, paperback $12.99." />
     <style>
       *{box-sizing:border-box}
       :root{
@@ -201,17 +201,17 @@
     </div>
 
     <script>
-      var AMAZON_LINKS = {
-        'hard-truths':      { kindle: '', paperback: '' },
-        'become-the-villain': { kindle: '', paperback: '' },
-        'letters':          { kindle: '', paperback: '' },
-        'read-it-twice':    { kindle: '', paperback: '' },
-        'the-glow-up':      { kindle: '', paperback: '' },
-        'soft-heart-sharp-mind': { kindle: '', paperback: '' },
-        'the-roots-reach-hell-first': { kindle: '', paperback: '' },
-        'psalms-for-the-broken': { kindle: '', paperback: '' },
-        'healing-in-silence': { kindle: '', paperback: '' },
-        '30-days-to-move-on': { kindle: '', paperback: '' }
+      var BUY_LINKS = {
+        'hard-truths':      { ebook: '', paperback: '' },
+        'become-the-villain': { ebook: '', paperback: '' },
+        'letters':          { ebook: '', paperback: '' },
+        'read-it-twice':    { ebook: '', paperback: '' },
+        'the-glow-up':      { ebook: '', paperback: '' },
+        'soft-heart-sharp-mind': { ebook: '', paperback: '' },
+        'the-roots-reach-hell-first': { ebook: '', paperback: '' },
+        'psalms-for-the-broken': { ebook: '', paperback: '' },
+        'healing-in-silence': { ebook: '', paperback: '' },
+        '30-days-to-move-on': { ebook: '', paperback: '' }
       };
 
       var PRODUCTS = [
@@ -231,7 +231,7 @@
             ['Last chapter', 'Enough of My Own'],
             ['Style', 'Story & prose, first person']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'become-the-villain',
@@ -249,7 +249,7 @@
             ['Themes', 'Boundaries · Saying no · Walking away'],
             ['Opens with', 'Proverbs 4:23']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'letters',
@@ -267,7 +267,7 @@
             ['Quote pages', '8'],
             ['Parts', 'Love · Doubt · Betrayal · Anger · Silence · Understanding · Letting Go · Peace']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'read-it-twice',
@@ -286,7 +286,7 @@
             ['Story', 'Going back one more time'],
             ['Inside', 'Prose on why the familiar feels like home, even when it hurts']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'the-glow-up',
@@ -305,7 +305,7 @@
             ['Story', 'A transformation, inside and out'],
             ['Chapters on', 'Discipline · Self-respect · Becoming unrecognisable to the person who left']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'soft-heart-sharp-mind',
@@ -324,7 +324,7 @@
             ['Symbol', 'A feather across a blade'],
             ['Opens with', 'Matthew 10:16']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'the-roots-reach-hell-first',
@@ -343,7 +343,7 @@
             ['Symbol', 'Roots'],
             ['Opens with', 'Micah 7:8']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'psalms-for-the-broken',
@@ -361,7 +361,7 @@
             ['Symbol', 'A single candle'],
             ['Opens with', 'Psalm 147:3']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: 'healing-in-silence',
@@ -380,7 +380,7 @@
             ['Symbol', 'The moon'],
             ['Opens with', 'Lamentations 3:26']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         },
         {
           id: '30-days-to-move-on',
@@ -400,7 +400,7 @@
             ['Symbol', 'A torn calendar page'],
             ['Opens with', 'Philippians 3:13–14']
           ],
-          prices: { kindle: 4.99, paperback: 12.99 }
+          prices: { ebook: 4.99, paperback: 12.99 }
         }
       ];
 
@@ -415,12 +415,12 @@
         return null;
       }
       function esc(s) { return s.replace(/"/g, '&quot;'); }
-      function amazonUrl(p, fmt) {
-        var slot = AMAZON_LINKS[p.id];
+      function buyUrl(p, fmt) {
+        var slot = BUY_LINKS[p.id];
         return slot && slot[fmt] ? slot[fmt] : '';
       }
       function buyHtml(p, fmt) {
-        var url = amazonUrl(p, fmt);
+        var url = buyUrl(p, fmt);
         if (url) {
           return '<a class="btn-buy" href="' + url + '" target="_blank" rel="noopener">Buy</a>';
         }
@@ -428,14 +428,14 @@
       }
       function fmtRowHtml(p, current, attr) {
         return '<div class="fmt-row" role="group" aria-label="Format">' +
-          '<button type="button" class="fmt-btn" ' + attr + '="kindle" data-id="' + p.id + '" aria-pressed="' + (current === 'kindle') + '">Kindle<span class="fmt-price">' + money(p.prices.kindle) + '</span></button>' +
+          '<button type="button" class="fmt-btn" ' + attr + '="ebook" data-id="' + p.id + '" aria-pressed="' + (current === 'ebook') + '">Ebook<span class="fmt-price">' + money(p.prices.ebook) + '</span></button>' +
           '<button type="button" class="fmt-btn" ' + attr + '="paperback" data-id="' + p.id + '" aria-pressed="' + (current === 'paperback') + '">Paperback<span class="fmt-price">' + money(p.prices.paperback) + '</span></button>' +
         '</div>';
       }
 
       /* Per-book format choice in the listings */
       var listFormats = {};
-      PRODUCTS.forEach(function (p) { listFormats[p.id] = 'kindle'; });
+      PRODUCTS.forEach(function (p) { listFormats[p.id] = 'ebook'; });
 
       function renderList() {
         var q = byId('searchInput').value.trim().toLowerCase();
@@ -485,7 +485,7 @@
       byId('searchBtn').addEventListener('click', renderList);
 
       /* Detail view */
-      var detailFmt = 'kindle';
+      var detailFmt = 'ebook';
       var detailId = null;
       var panel = byId('detailPanel'), overlay = byId('overlay'), lastFocus = null;
 
@@ -531,7 +531,7 @@
 
       function openDetail(id) {
         detailId = id;
-        detailFmt = listFormats[id] || 'kindle';
+        detailFmt = listFormats[id] || 'ebook';
         lastFocus = document.activeElement;
         renderDetail();
         panel.hidden = false;
@@ -564,12 +564,12 @@
             '<p>The Richest Collection is a book shop run by Richest, an independent author selling his own books. These terms apply to every book listed in this shop.</p>' +
             '<h3>What is sold</h3>' +
             '<ul>' +
-              '<li>Ebook downloads (PDF/EPUB) — Kindle edition, $4.99</li>' +
+              '<li>Ebook — $4.99, delivered as a download after payment</li>' +
               '<li>Paperback books — $12.99</li>' +
             '</ul>' +
             '<p>All prices are in US dollars (USD) and are shown on each book before you buy.</p>' +
             '<h3>How payment works</h3>' +
-            '<p>This shop page takes no payments itself and stores no card details. Ebook purchases are processed by Dodo Payments, and paperback and Kindle purchases are processed by Amazon through Amazon KDP. Your payment is covered by the terms of the provider that processes it.</p>' +
+            '<p>Payments are handled by a secure payment provider. This shop page does not take payments itself and does not store your card details. Ebooks are delivered as downloads after payment. Paperbacks are printed and shipped to order after payment.</p>' +
             '<h3>Personal use only</h3>' +
             '<p>Every book is sold for your personal reading only. You may not copy, redistribute, resell, share, upload, or give away any book or ebook file you buy here, in whole or in part.</p>' +
             '<h3>Your rights</h3>' +
@@ -582,11 +582,11 @@
           body:
             '<h3>This shop page collects nothing</h3>' +
             '<p>This shop page does not collect, store, or share any personal data. There are no accounts to create here, no sign-up forms, and this page sets no tracking cookies. Browsing the shop and reading these pages gives Richest no information about you.</p>' +
-            '<h3>Purchases are handled by the payment providers</h3>' +
-            '<p>When you buy a book, the purchase and payment are handled entirely by the provider you check out with:</p>' +
+            '<h3>Purchases are handled by a secure payment provider</h3>' +
+            '<p>When you buy a book, the purchase and payment are handled by a secure payment provider:</p>' +
             '<ul>' +
-              '<li><strong>Dodo Payments</strong> — for ebook downloads bought through Dodo. Your payment details and order information are processed by Dodo Payments under Dodo\u2019s own privacy policy.</li>' +
-              '<li><strong>Amazon</strong> — for Kindle and paperback books bought through Amazon KDP. Your payment, delivery, and account information are processed by Amazon under Amazon\u2019s own privacy policy.</li>' +
+              '<li>Your payment details and order information are processed by the secure payment provider under its own privacy policy.</li>' +
+              '<li>For paperbacks, the delivery details you give at checkout are used only to print and ship your book to you.</li>' +
             '</ul>' +
             '<p>This shop never sees or stores your card details. Any personal information you give during checkout stays with the provider that collected it.</p>' +
             '<h3>Contact</h3>' +
@@ -604,9 +604,7 @@
             '</ul>' +
             '<p>To request a replacement or a refund for a duplicate purchase or faulty file, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message, with the book title and the date you bought it.</p>' +
             '<h3>Paperbacks</h3>' +
-            '<p>Paperback books ($12.99) are printed, sold, and delivered by Amazon through Amazon KDP. Refunds and returns for paperbacks follow <strong>Amazon\u2019s own returns and refunds policy</strong> — start any paperback return or refund from your Amazon orders page.</p>' +
-            '<h3>Kindle editions bought on Amazon</h3>' +
-            '<p>Kindle editions bought through Amazon are likewise covered by Amazon\u2019s own policy for Kindle purchases.</p>'
+            '<p>Paperback books ($12.99) are printed and shipped to order after payment. Paperback refunds follow the same policy as above: if your book arrives damaged or faulty, or you are charged twice for the same book, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message with the book title and the date you bought it, and it will be replaced or refunded.</p>'
         },
         contact: {
           title: 'Contact',
