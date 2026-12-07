@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>The Richest Collection — Book Shop</title>
-    <meta name="description" content="The Richest Collection book shop. Hard Truths for Soft Hearts, Become the Villain, and Letters I Never Sent by Richest — Kindle ebook $4.99 and paperback $12.99, sold through Amazon KDP." />
+    <meta name="description" content="The Richest Collection book shop. Hard Truths for Soft Hearts, Become the Villain, and Letters I Never Sent by Richest — Kindle ebook $4.99 and paperback $12.99." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet" />
@@ -90,8 +90,6 @@
       .btn-black{background:var(--black);color:var(--bg)}
       @media (prefers-color-scheme: dark){ .btn-black{color:#111214} }
       .btn-white{background:var(--surface);color:var(--ink);border-color:var(--line)}
-      .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
-      .hero-note{margin-top:16px;font-size:13px;color:var(--muted)}
 
       /* Sections */
       section{padding:56px 0}
@@ -129,8 +127,6 @@
       .price-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
       .price{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
       .price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
-      .kdp-status{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--mint-text);background:var(--mint);padding:6px 10px;border-radius:999px;text-align:center;line-height:1.3}
-      .product.dark .kdp-status{background:#1E3D34;color:#A7E8D0}
       .buy-row{display:flex;gap:8px}
       .buy-row .buy-btn{flex:1.2}
       .buy-btn{background:var(--black);color:var(--bg);border-radius:999px}
@@ -138,14 +134,6 @@
       .product.dark .buy-btn{background:#fff;color:#111214}
       .details-btn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;flex:.8}
       .product.dark .details-btn{color:#fff;border-color:#333}
-
-      /* How it works */
-      .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-      .steps li{background:var(--surface);border-radius:var(--radius-sm);padding:24px;box-shadow:var(--shadow)}
-      .steps .n{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;display:block;margin-bottom:14px}
-      .steps .n span{color:var(--mint-strong)}
-      .steps h3{font-size:17px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
-      .steps p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0}
 
       /* Quote */
       .quote-card{background:var(--surface);border-radius:var(--radius);padding:clamp(28px,5vw,48px);box-shadow:var(--shadow);text-align:center}
@@ -195,7 +183,6 @@
 
       @media (max-width:900px){
         .grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
-        .steps{grid-template-columns:1fr}
         .hero-grid{grid-template-columns:1fr}
         .about{grid-template-columns:1fr}
       }
@@ -216,7 +203,6 @@
         <a class="brand" href="#top"><strong>RICHEST</strong><span>The Richest Collection</span></a>
         <nav>
           <a href="#shop">Shop</a>
-          <a class="hide-sm" href="#how">How to buy</a>
           <a class="hide-sm" href="#about">About</a>
         </nav>
       </div>
@@ -228,17 +214,15 @@
           <div>
             <p class="micro">The Richest Collection — Book Shop</p>
             <h1>Books for the ones who <em>feel everything</em></h1>
-            <p class="lede">The book shop of <strong>Richest</strong> — stories, letters and poems about loving too much, learning to say no, and everything you never got to say out loud. Choose a book, choose Kindle or paperback, and buy it on Amazon.</p>
+            <p class="lede">Stories, letters and poems by <strong>Richest</strong> — about loving too much, learning to say no, and everything you never got to say out loud.</p>
             <div class="hero-cta">
               <a class="btn btn-black" href="#shop">Shop the books</a>
-              <a class="btn btn-white" href="#how">How buying works</a>
             </div>
-            <p class="hero-note">Sold and delivered by Amazon KDP</p>
           </div>
           <div class="hero-side" aria-label="Prices">
             <p class="micro" style="margin-bottom:6px">Pricing</p>
-            <div class="row"><span class="big">$4.99</span><span class="small">Kindle ebook<br>Instant delivery</span></div>
-            <div class="row"><span class="big">$12.99</span><span class="small">Paperback 6×9<br>Printed by Amazon</span></div>
+            <div class="row"><span class="big">$4.99</span><span class="small">Kindle<br>ebook</span></div>
+            <div class="row"><span class="big">$12.99</span><span class="small">Paperback<br>6×9</span></div>
             <div class="row"><span class="big">60</span><span class="small">Pages in<br>every book</span></div>
           </div>
         </div>
@@ -250,23 +234,9 @@
         <div class="wrap">
           <div class="section-head">
             <div><p class="micro">Shop — 03 Titles</p><h2>Shop</h2></div>
-            <p>Three books, one voice. Each stands on its own — together they tell the whole story: the love, the lesson, and the goodbye. Tap a cover for the full details.</p>
+            <p>Three books, one voice. Each stands on its own — together they tell the whole story: the love, the lesson, and the goodbye.</p>
           </div>
           <div class="grid" id="productGrid"></div>
-        </div>
-      </section>
-
-      <section id="how" style="padding-top:8px">
-        <div class="wrap">
-          <div class="section-head">
-            <div><p class="micro">Checkout</p><h2>How buying works</h2></div>
-            <p>All sales run through Amazon KDP — payment, delivery and returns are handled by Amazon.</p>
-          </div>
-          <ol class="steps">
-            <li><span class="n">01<span>.</span></span><h3>Pick your format</h3><p>Every book comes as a Kindle ebook for $4.99 or a 6×9 paperback for $12.99. Switch formats right on the product.</p></li>
-            <li><span class="n">02<span>.</span></span><h3>Tap Buy</h3><p>The Buy button takes you straight to that book's page on Amazon, in the format you chose.</p></li>
-            <li><span class="n">03<span>.</span></span><h3>Amazon delivers</h3><p>Check out on Amazon as usual. Kindle editions land on your device in minutes; paperbacks are printed and shipped by Amazon.</p></li>
-          </ol>
         </div>
       </section>
 
@@ -299,7 +269,6 @@
               <li><span class="k">Each book</span><span class="v">60 pages</span></li>
               <li><span class="k">Kindle ebook</span><span class="v">$4.99</span></li>
               <li><span class="k">Paperback</span><span class="v">$12.99</span></li>
-              <li><span class="k">Sold by</span><span class="v">Amazon KDP</span></li>
             </ul>
           </div>
         </div>
@@ -412,10 +381,10 @@
         if (url) {
           return '<a class="btn buy-btn ' + (extraClass || '') + '" href="' + url + '" target="_blank" rel="noopener">Buy</a>';
         }
-        return '<span class="btn buy-btn ' + (extraClass || '') + '" role="button" aria-disabled="true" title="Publishing on Amazon KDP">Buy</span>';
+        return '<button type="button" class="btn buy-btn ' + (extraClass || '') + '">Buy</button>';
       }
       function statusHtml(p, fmt){
-        return amazonUrl(p, fmt) ? '' : '<div style="margin-top:10px"><span class="kdp-status">Publishing on Amazon KDP</span></div>';
+        return '';
       }
       function formatToggleHtml(p, fmt, groupLabel) {
         return '<div class="format-toggle" role="group" aria-label="' + groupLabel + '">' +
