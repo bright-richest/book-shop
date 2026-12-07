@@ -7,6 +7,7 @@
     <link rel="icon" href="data:," />
     <title>The Richest Collection — Book Shop</title>
     <meta name="description" content="Books by Richest: Hard Truths for Soft Hearts, Become the Villain, Letters I Never Sent, Read It Twice, and The Glow Up. Ebook $5.99." />
+    <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
     <style>
       *{box-sizing:border-box}
       :root{
@@ -103,6 +104,18 @@
       .policy-nav{display:flex;gap:8px 22px;flex-wrap:wrap;margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line)}
       .policy-nav a{font-size:13.5px;font-weight:600}
 
+      /* ---------- Checkout dialog ---------- */
+      .checkout-panel{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+      .checkout-panel.open{display:flex}
+      .checkout-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg);width:min(560px,100%);padding:24px 26px;position:relative;margin:auto}
+      .checkout-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink-soft);line-height:1;z-index:2}
+      .checkout-close:hover{background:var(--chip)}
+      .checkout-card h2{font-size:20px;font-weight:700;line-height:1.3;margin:0 0 3px;padding-right:40px}
+      .checkout-sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+      .checkout-mount{min-height:160px}
+      .checkout-note{font-size:14px;color:var(--ink-soft);line-height:1.6;margin:8px 0}
+      .checkout-fallback{font-size:13px;color:var(--muted);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+
       /* ---------- Detail view ---------- */
       .overlay{position:fixed;inset:0;background:rgba(15,17,17,.55);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:50}
       .overlay.open{opacity:1;pointer-events:auto}
@@ -148,6 +161,7 @@
         .grid .btn-buy{padding:8px 22px;font-size:12.5px;min-height:34px}
         .detail-card{padding:22px 18px}
         .policy-card{padding:22px 18px}
+        .checkout-card{padding:20px 16px}
         .detail-grid{grid-template-columns:1fr;gap:18px}
         .detail-grid .dcover{max-width:180px}
       }
@@ -199,18 +213,28 @@
       <div class="policy-card" id="policyCard"></div>
     </div>
 
+    <div class="checkout-panel" id="checkoutPanel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+      <div class="checkout-card">
+        <button class="checkout-close" id="checkoutClose" type="button" aria-label="Close checkout">×</button>
+        <h2 id="checkoutTitle"></h2>
+        <p class="checkout-sub" id="checkoutSub"></p>
+        <div class="checkout-mount" id="checkoutMount"></div>
+        <p class="checkout-fallback">Trouble loading? <a id="checkoutFallback" href="#" target="_blank" rel="noopener">Open the checkout page instead</a></p>
+      </div>
+    </div>
+
     <script>
-      var BUY_LINKS = {
-        'hard-truths':      { ebook: 'https://whop.com/the-richest-collection/hard-truths-for-soft-hearts' },
-        'become-the-villain': { ebook: 'https://whop.com/the-richest-collection/become-the-villain' },
-        'letters':          { ebook: 'https://whop.com/the-richest-collection/letters-i-never-sent-ba' },
-        'read-it-twice':    { ebook: 'https://whop.com/the-richest-collection/read-it-twice' },
-        'the-glow-up':      { ebook: 'https://whop.com/the-richest-collection/the-glow-up-e6' },
-        'soft-heart-sharp-mind': { ebook: 'https://whop.com/the-richest-collection/soft-heart-sharp-mind' },
-        'the-roots-reach-hell-first': { ebook: 'https://whop.com/the-richest-collection/the-roots-reach-hell-first' },
-        'psalms-for-the-broken': { ebook: 'https://whop.com/the-richest-collection/psalms-for-the-broken' },
-        'healing-in-silence': { ebook: 'https://whop.com/the-richest-collection/healing-in-silence' },
-        '30-days-to-move-on': { ebook: 'https://whop.com/the-richest-collection/30-days-to-move-on' }
+      var PLANS = {
+        'hard-truths': 'plan_k2qRiWluYS15j',
+        'become-the-villain': 'plan_pLiSrXv8PLjyE',
+        'letters': 'plan_CRea9wMxrwA5b',
+        'read-it-twice': 'plan_Y3bpfIIX94BbB',
+        'the-glow-up': 'plan_ilt6kYZBXD5dK',
+        'soft-heart-sharp-mind': 'plan_v5GGothbJQzhx',
+        'the-roots-reach-hell-first': 'plan_uz2ZY9uq35e54',
+        'psalms-for-the-broken': 'plan_hFw03Gdsxi5d0',
+        'healing-in-silence': 'plan_jFajmZUwVb3Da',
+        '30-days-to-move-on': 'plan_dDVoCoOBxZEKw'
       };
 
       var PRODUCTS = [
@@ -414,16 +438,8 @@
         return null;
       }
       function esc(s) { return s.replace(/"/g, '&quot;'); }
-      function buyUrl(p) {
-        var slot = BUY_LINKS[p.id];
-        return slot && slot.ebook ? slot.ebook : '';
-      }
       function buyHtml(p) {
-        var url = buyUrl(p);
-        if (url) {
-          return '<a class="btn-buy" href="' + url + '" target="_blank" rel="noopener">Buy</a>';
-        }
-        return '<button type="button" class="btn-buy">Buy</button>';
+        return '<button type="button" class="btn-buy" data-buy="' + p.id + '">Buy</button>';
       }
       function fmtRowHtml(p) {
         return '<div class="fmt-row"><span class="fmt-label">Ebook<span class="fmt-price">' + money(p.price) + '</span></span></div>';
@@ -462,6 +478,11 @@
           el.addEventListener('click', function (e) {
             e.preventDefault();
             openDetail(el.getAttribute('data-open'));
+          });
+        });
+        grid.querySelectorAll('[data-buy]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openCheckout(el.getAttribute('data-buy'));
           });
         });
       }
@@ -504,6 +525,11 @@
             '<blockquote>' + p.quote + '</blockquote>' +
           '</div>';
         byId('detailClose').addEventListener('click', closeDetail);
+        byId('detailCard').querySelectorAll('[data-buy]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openCheckout(el.getAttribute('data-buy'));
+          });
+        });
       }
 
       function openDetail(id) {
@@ -525,10 +551,78 @@
         panel.hidden = true;
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       }
-      overlay.addEventListener('click', closeDetail);
+      overlay.addEventListener('click', function () {
+        if (checkoutPanel.classList.contains('open')) closeCheckout();
+        else closeDetail();
+      });
       panel.addEventListener('click', function (e) { if (e.target === panel) closeDetail(); });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && panel.classList.contains('open')) closeDetail();
+      });
+
+      /* Embedded Whop checkout */
+      var checkoutPanel = byId('checkoutPanel');
+      var checkoutInstance = null;
+      var checkoutLastFocus = null;
+
+      function clearCheckoutMount() {
+        if (checkoutInstance) {
+          if (checkoutInstance.unmount) { try { checkoutInstance.unmount(); } catch (err) {} }
+          else if (checkoutInstance.destroy) { try { checkoutInstance.destroy(); } catch (err) {} }
+          checkoutInstance = null;
+        }
+        byId('checkoutMount').innerHTML = '';
+      }
+
+      function mountCheckout(id) {
+        var p = productById(id);
+        var plan = PLANS[id];
+        if (!p || !plan) return;
+        byId('checkoutTitle').textContent = p.title;
+        byId('checkoutSub').textContent = 'Ebook · ' + money(p.price) + ' · Secure checkout';
+        byId('checkoutFallback').href = 'https://whop.com/checkout/' + plan + '/';
+        clearCheckoutMount();
+        var mount = byId('checkoutMount');
+        try {
+          if (window.WhopElements) {
+            checkoutInstance = window.WhopElements().checkout.create({ plan: plan });
+            checkoutInstance.mount(mount);
+          } else {
+            mount.innerHTML = '<p class="checkout-note">The checkout could not load here. Use the link below to open the checkout page instead.</p>';
+          }
+        } catch (err) {
+          checkoutInstance = null;
+          mount.innerHTML = '<p class="checkout-note">The checkout could not load here. Use the link below to open the checkout page instead.</p>';
+        }
+      }
+
+      function openCheckout(id) {
+        if (!PLANS[id]) return;
+        if (panel.classList.contains('open')) closeDetail();
+        checkoutLastFocus = document.activeElement;
+        mountCheckout(id);
+        checkoutPanel.hidden = false;
+        requestAnimationFrame(function () {
+          checkoutPanel.classList.add('open');
+          overlay.classList.add('open');
+        });
+        document.body.classList.add('locked');
+        byId('checkoutClose').focus();
+        checkoutPanel.scrollTop = 0;
+      }
+      function closeCheckout() {
+        if (!checkoutPanel.classList.contains('open')) return;
+        clearCheckoutMount();
+        checkoutPanel.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.classList.remove('locked');
+        checkoutPanel.hidden = true;
+        if (checkoutLastFocus && checkoutLastFocus.focus) checkoutLastFocus.focus();
+      }
+      byId('checkoutClose').addEventListener('click', closeCheckout);
+      checkoutPanel.addEventListener('click', function (e) { if (e.target === checkoutPanel) closeCheckout(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && checkoutPanel.classList.contains('open')) closeCheckout();
       });
 
       /* Policy pages — Terms of Service, Privacy Policy, Refund Policy, Contact */
