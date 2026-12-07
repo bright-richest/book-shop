@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>The Richest Collection — Book Shop</title>
-    <meta name="description" content="Books by Richest: Hard Truths for Soft Hearts, Become the Villain, Letters I Never Sent, Read It Twice, and The Glow Up. Ebook $4.99, paperback $12.99." />
+    <meta name="description" content="Books by Richest: Hard Truths for Soft Hearts, Become the Villain, Letters I Never Sent, Read It Twice, and The Glow Up. Ebook $5.99." />
     <style>
       *{box-sizing:border-box}
       :root{
@@ -69,9 +69,8 @@
       .product .byline{font-size:12.5px;color:var(--ink-soft);margin:0 0 3px}
       .product .meta{font-size:12px;color:var(--muted);margin:0 0 12px}
       .fmt-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
-      .fmt-btn{border:1px solid var(--line-dark);border-radius:4px;background:#fff;padding:7px 12px;font-size:12.5px;cursor:pointer;color:var(--ink-soft);line-height:1.3}
-      .fmt-btn .fmt-price{font-weight:700;margin-left:4px;color:var(--ink)}
-      .fmt-btn[aria-pressed="true"]{background:var(--selected-bg);border-color:var(--selected-border);color:var(--ink);box-shadow:0 0 0 1px var(--selected-border) inset}
+      .fmt-label{display:inline-block;border:1px solid var(--selected-border);border-radius:4px;background:var(--selected-bg);padding:7px 12px;font-size:12.5px;color:var(--ink);line-height:1.3;box-shadow:0 0 0 1px var(--selected-border) inset}
+      .fmt-label .fmt-price{font-weight:700;margin-left:4px;color:var(--ink)}
       .buy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
       .price{font-size:20px;font-weight:700;color:var(--ink);line-height:1}
       .price sup{font-size:11px;position:relative;top:-.45em;font-weight:600}
@@ -144,7 +143,7 @@
         .grid .product .subtitle{font-size:12px}
         .grid .product .byline{font-size:11.5px}
         .grid .product .meta{font-size:11px;margin-bottom:9px}
-        .grid .fmt-btn{font-size:11.5px;padding:6px 10px}
+        .grid .fmt-label{font-size:11.5px;padding:6px 10px}
         .grid .price{font-size:16px}
         .grid .btn-buy{padding:8px 22px;font-size:12.5px;min-height:34px}
         .detail-card{padding:22px 18px}
@@ -202,16 +201,16 @@
 
     <script>
       var BUY_LINKS = {
-        'hard-truths':      { ebook: '', paperback: '' },
-        'become-the-villain': { ebook: '', paperback: '' },
-        'letters':          { ebook: '', paperback: '' },
-        'read-it-twice':    { ebook: '', paperback: '' },
-        'the-glow-up':      { ebook: '', paperback: '' },
-        'soft-heart-sharp-mind': { ebook: '', paperback: '' },
-        'the-roots-reach-hell-first': { ebook: '', paperback: '' },
-        'psalms-for-the-broken': { ebook: '', paperback: '' },
-        'healing-in-silence': { ebook: '', paperback: '' },
-        '30-days-to-move-on': { ebook: '', paperback: '' }
+        'hard-truths':      { ebook: '' },
+        'become-the-villain': { ebook: '' },
+        'letters':          { ebook: '' },
+        'read-it-twice':    { ebook: '' },
+        'the-glow-up':      { ebook: '' },
+        'soft-heart-sharp-mind': { ebook: '' },
+        'the-roots-reach-hell-first': { ebook: '' },
+        'psalms-for-the-broken': { ebook: '' },
+        'healing-in-silence': { ebook: '' },
+        '30-days-to-move-on': { ebook: '' }
       };
 
       var PRODUCTS = [
@@ -231,7 +230,7 @@
             ['Last chapter', 'Enough of My Own'],
             ['Style', 'Story & prose, first person']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'become-the-villain',
@@ -249,7 +248,7 @@
             ['Themes', 'Boundaries · Saying no · Walking away'],
             ['Opens with', 'Proverbs 4:23']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'letters',
@@ -267,7 +266,7 @@
             ['Quote pages', '8'],
             ['Parts', 'Love · Doubt · Betrayal · Anger · Silence · Understanding · Letting Go · Peace']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'read-it-twice',
@@ -286,7 +285,7 @@
             ['Story', 'Going back one more time'],
             ['Inside', 'Prose on why the familiar feels like home, even when it hurts']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'the-glow-up',
@@ -305,7 +304,7 @@
             ['Story', 'A transformation, inside and out'],
             ['Chapters on', 'Discipline · Self-respect · Becoming unrecognisable to the person who left']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'soft-heart-sharp-mind',
@@ -324,7 +323,7 @@
             ['Symbol', 'A feather across a blade'],
             ['Opens with', 'Matthew 10:16']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'the-roots-reach-hell-first',
@@ -343,7 +342,7 @@
             ['Symbol', 'Roots'],
             ['Opens with', 'Micah 7:8']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'psalms-for-the-broken',
@@ -361,7 +360,7 @@
             ['Symbol', 'A single candle'],
             ['Opens with', 'Psalm 147:3']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: 'healing-in-silence',
@@ -380,7 +379,7 @@
             ['Symbol', 'The moon'],
             ['Opens with', 'Lamentations 3:26']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         },
         {
           id: '30-days-to-move-on',
@@ -400,7 +399,7 @@
             ['Symbol', 'A torn calendar page'],
             ['Opens with', 'Philippians 3:13–14']
           ],
-          prices: { ebook: 4.99, paperback: 12.99 }
+          price: 5.99
         }
       ];
 
@@ -415,27 +414,20 @@
         return null;
       }
       function esc(s) { return s.replace(/"/g, '&quot;'); }
-      function buyUrl(p, fmt) {
+      function buyUrl(p) {
         var slot = BUY_LINKS[p.id];
-        return slot && slot[fmt] ? slot[fmt] : '';
+        return slot && slot.ebook ? slot.ebook : '';
       }
-      function buyHtml(p, fmt) {
-        var url = buyUrl(p, fmt);
+      function buyHtml(p) {
+        var url = buyUrl(p);
         if (url) {
           return '<a class="btn-buy" href="' + url + '" target="_blank" rel="noopener">Buy</a>';
         }
         return '<button type="button" class="btn-buy">Buy</button>';
       }
-      function fmtRowHtml(p, current, attr) {
-        return '<div class="fmt-row" role="group" aria-label="Format">' +
-          '<button type="button" class="fmt-btn" ' + attr + '="ebook" data-id="' + p.id + '" aria-pressed="' + (current === 'ebook') + '">Ebook<span class="fmt-price">' + money(p.prices.ebook) + '</span></button>' +
-          '<button type="button" class="fmt-btn" ' + attr + '="paperback" data-id="' + p.id + '" aria-pressed="' + (current === 'paperback') + '">Paperback<span class="fmt-price">' + money(p.prices.paperback) + '</span></button>' +
-        '</div>';
+      function fmtRowHtml(p) {
+        return '<div class="fmt-row"><span class="fmt-label">Ebook<span class="fmt-price">' + money(p.price) + '</span></span></div>';
       }
-
-      /* Per-book format choice in the listings */
-      var listFormats = {};
-      PRODUCTS.forEach(function (p) { listFormats[p.id] = 'ebook'; });
 
       function renderList() {
         var q = byId('searchInput').value.trim().toLowerCase();
@@ -446,7 +438,6 @@
           var hay = (p.title + ' ' + p.subtitle).toLowerCase();
           if (q && hay.indexOf(q) === -1) return;
           visible++;
-          var fmt = listFormats[p.id];
           var item = document.createElement('article');
           item.className = 'product';
           item.innerHTML =
@@ -458,8 +449,8 @@
               '<p class="subtitle">' + p.subtitle + '</p>' +
               '<p class="byline">by Richest</p>' +
               '<p class="meta">' + p.meta + '</p>' +
-              fmtRowHtml(p, fmt, 'data-list-fmt') +
-              '<div class="buy-row"><span class="price">' + priceHtml(p.prices[fmt]) + '</span>' + buyHtml(p, fmt) + '</div>' +
+              fmtRowHtml(p) +
+              '<div class="buy-row"><span class="price">' + priceHtml(p.price) + '</span>' + buyHtml(p) + '</div>' +
             '</div>';
           grid.appendChild(item);
         });
@@ -473,26 +464,18 @@
             openDetail(el.getAttribute('data-open'));
           });
         });
-        grid.querySelectorAll('[data-list-fmt]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            listFormats[b.getAttribute('data-id')] = b.getAttribute('data-list-fmt');
-            renderList();
-          });
-        });
       }
 
       byId('searchInput').addEventListener('input', renderList);
       byId('searchBtn').addEventListener('click', renderList);
 
       /* Detail view */
-      var detailFmt = 'ebook';
       var detailId = null;
       var panel = byId('detailPanel'), overlay = byId('overlay'), lastFocus = null;
 
       function renderDetail() {
         var p = productById(detailId);
         if (!p) return;
-        var fmt = detailFmt;
         var insideHtml = p.inside.map(function (row) {
           return '<tr><td class="k">' + row[0] + '</td><td>' + row[1] + '</td></tr>';
         }).join('');
@@ -510,8 +493,8 @@
                 '<p class="da-handle"><a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a></p></div>' +
               '</div>' +
               '<p class="dmeta">' + p.meta + '</p>' +
-              fmtRowHtml(p, fmt, 'data-detail-fmt') +
-              '<div class="buy-row"><span class="price">' + priceHtml(p.prices[fmt]) + '</span>' + buyHtml(p, fmt) + '</div>' +
+              fmtRowHtml(p) +
+              '<div class="buy-row"><span class="price">' + priceHtml(p.price) + '</span>' + buyHtml(p) + '</div>' +
               '<table class="inside">' + insideHtml + '</table>' +
             '</div>' +
           '</div>' +
@@ -520,18 +503,11 @@
             '<p>' + p.desc + '</p>' +
             '<blockquote>' + p.quote + '</blockquote>' +
           '</div>';
-        byId('detailCard').querySelectorAll('[data-detail-fmt]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            detailFmt = b.getAttribute('data-detail-fmt');
-            renderDetail();
-          });
-        });
         byId('detailClose').addEventListener('click', closeDetail);
       }
 
       function openDetail(id) {
         detailId = id;
-        detailFmt = listFormats[id] || 'ebook';
         lastFocus = document.activeElement;
         renderDetail();
         panel.hidden = false;
@@ -564,12 +540,11 @@
             '<p>The Richest Collection is a book shop run by Richest, an independent author selling his own books. These terms apply to every book listed in this shop.</p>' +
             '<h3>What is sold</h3>' +
             '<ul>' +
-              '<li>Ebook — $4.99, delivered as a download after payment</li>' +
-              '<li>Paperback books — $12.99</li>' +
+              '<li>Ebook — $5.99, delivered as a download after payment</li>' +
             '</ul>' +
             '<p>All prices are in US dollars (USD) and are shown on each book before you buy.</p>' +
             '<h3>How payment works</h3>' +
-            '<p>Payments are handled by a secure payment provider. This shop page does not take payments itself and does not store your card details. Ebooks are delivered as downloads after payment. Paperbacks are printed and shipped to order after payment.</p>' +
+            '<p>Payments are handled by a secure payment provider. This shop page does not take payments itself and does not store your card details. Ebooks are delivered as downloads after payment.</p>' +
             '<h3>Personal use only</h3>' +
             '<p>Every book is sold for your personal reading only. You may not copy, redistribute, resell, share, upload, or give away any book or ebook file you buy here, in whole or in part.</p>' +
             '<h3>Your rights</h3>' +
@@ -586,7 +561,6 @@
             '<p>When you buy a book, the purchase and payment are handled by a secure payment provider:</p>' +
             '<ul>' +
               '<li>Your payment details and order information are processed by the secure payment provider under its own privacy policy.</li>' +
-              '<li>For paperbacks, the delivery details you give at checkout are used only to print and ship your book to you.</li>' +
             '</ul>' +
             '<p>This shop never sees or stores your card details. Any personal information you give during checkout stays with the provider that collected it.</p>' +
             '<h3>Contact</h3>' +
@@ -596,15 +570,13 @@
           title: 'Refund Policy',
           body:
             '<h3>Ebook downloads</h3>' +
-            '<p>Ebook downloads (PDF/EPUB, $4.99) are <strong>non-refundable once delivered</strong>, because the file is yours to keep as soon as it reaches you.</p>' +
+            '<p>Ebook downloads (PDF/EPUB, $5.99) are <strong>non-refundable once delivered</strong>, because the file is yours to keep as soon as it reaches you.</p>' +
             '<p>There are two exceptions, and both are always honoured:</p>' +
             '<ul>' +
               '<li><strong>Duplicate purchase</strong> — if you are charged twice for the same book, the duplicate charge will be refunded.</li>' +
               '<li><strong>Faulty file</strong> — if your file is broken, corrupted, or will not open, it will be replaced with a working copy, or refunded if a working copy cannot be provided.</li>' +
             '</ul>' +
-            '<p>To request a replacement or a refund for a duplicate purchase or faulty file, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message, with the book title and the date you bought it.</p>' +
-            '<h3>Paperbacks</h3>' +
-            '<p>Paperback books ($12.99) are printed and shipped to order after payment. Paperback refunds follow the same policy as above: if your book arrives damaged or faulty, or you are charged twice for the same book, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message with the book title and the date you bought it, and it will be replaced or refunded.</p>'
+            '<p>To request a replacement or a refund for a duplicate purchase or faulty file, contact Richest on TikTok at <a href="https://www.tiktok.com/@b.right__" target="_blank" rel="noopener">@b.right__</a> by direct message, with the book title and the date you bought it.</p>'
         },
         contact: {
           title: 'Contact',
